@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WebGIS Kota Prabumulih - Gerai Koperasi</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; }
+    #map { width: 100vw; height: 100vh; }
+    .leaflet-popup-content-wrapper { background: #16213e; color: #e0e0ff; border: 1px solid #0f3460; border-radius: 8px; }
+    .leaflet-popup-tip { background: #16213e; }
+    .popup-title { font-weight: 600; font-size: 14px; color: #7ec8e3; margin-bottom: 6px; }
+    .popup-row { font-size: 12px; color: #c0c8e0; margin: 3px 0; }
+    .popup-badge { display: inline-block; background: #e94560; color: #fff; font-size: 10px; padding: 2px 7px; border-radius: 10px; margin-top: 5px; }
+  </style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+const map = L.map('map', {
+  center: [-3.4150, 104.2450],
+  zoom: 13,
+  zoomControl: true,
+  scrollWheelZoom: true,
+  doubleClickZoom: true,
+  touchZoom: true,
+  keyboard: true,
+  minZoom: 10,
+  maxZoom: 19
+});
+
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+  { attribution: 'Esri World Imagery', maxZoom: 19 }).addTo(map);
+
+L.control.scale({ imperial: false }).addTo(map);
+
+const koperasiData = [
+  { nama: "Koperasi Sehati Semakmur Abadi",  lat: -3.4029739843285634, lng: 104.25747567684166 },
+  { nama: "Koperasi Karet Manunggal Jaya",    lat: -3.4088001622117408, lng: 104.27086526420635 },
+  { nama: "Koperasi Mitra Sejati",            lat: -3.433818053608222,  lng: 104.23172647037109 },
+  { nama: "Koperasi Rukun Abadi",             lat: -3.4187388547706234, lng: 104.24648934874755 },
+  { nama: "Koperasi Multi Guna",              lat: -3.433132640637281,  lng: 104.23378640688874 }
+];
+
+koperasiData.forEach(k => {
+  const icon = L.divIcon({
+    className: '',
+    html: `<div style="width:18px;height:18px;border-radius:50%;background:#e94560;border:2px solid #fff;box-shadow:0 0 8px rgba(233,69,96,0.6);"></div>`,
+    iconSize: [18, 18],
+    iconAnchor: [9, 9]
+  });
+
+  L.marker([k.lat, k.lng], { icon })
+    .bindPopup(`
+      <div class="popup-title">${k.nama}</div>
+      <div class="popup-row">📍 Lat: ${k.lat.toFixed(6)}</div>
+      <div class="popup-row">📍 Lng: ${k.lng.toFixed(6)}</div>
+      <span class="popup-badge">Aktif</span>
+    `)
+    .addTo(map);
+});
+</script>
+</body>
+</html>
